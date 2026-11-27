@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <style>
+        p{
+            font-size: 40px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Counter</h1>
+    <p>0</p>
+    <button class="plus">+</button>
+    <button class="minus">-</button>
+    <script>
+        let broj =0;
+        let plus=document.querySelector(".plus");
+        let minus=document.querySelector(".minus")
+        let ispis=document.querySelector("p")
+        plus.addEventListener("click", function(){
+            broj++
+            ispis.textContent=""+broj;
+        })
+        minus.addEventListener("click",function(){
+            broj--
+            ispis.textContent=""+broj;
+        })
+            
+        
+    </script>
+</body>
+</html>

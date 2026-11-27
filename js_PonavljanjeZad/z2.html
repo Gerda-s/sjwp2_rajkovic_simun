@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letter counter</title>
+</head>
+<body>
+    <h1>Letter counter</h1>
+    <input type="text" placeholder="Upišite nešto">
+    <p>Letter counter: 0</p>
+    <script>
+        let brojac=document.querySelector("p");
+        let input=document.querySelector("input");
+        input.addEventListener("input",function(){
+            brojac.textContent="Letter counter:"+ input.value.length;
+        })
+    </script>
+</body>
+</html>
