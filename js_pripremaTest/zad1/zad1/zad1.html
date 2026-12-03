@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./zad1.css" />
+  </head>
+  <body>
+    <h1 id="title">Drum 🥁 Kit</h1>
+    <div class="set">
+      <button class="w drum">w</button>
+      <button class="a drum">a</button>
+      <button class="s drum">s</button>
+      <button class="d drum">d</button>
+    </div>
+    <p></p>
+    <script>
+      let text = document.querySelector("p");
+      for (let i = 0; i < document.querySelectorAll(".drum").length; i++) {
+        document
+          .querySelectorAll(".drum")
+          [i].addEventListener("click", function () {
+            let buttonInnerHTML = this.innerHTML;
+            makeSound(buttonInnerHTML);
+            buttonAnimation(buttonInnerHTML);
+          });
+      }
+
+      /* za tipkovnicu */
+      document.addEventListener("keydown", function (event) {
+        makeSound(event.key); /* key treba da se zna koja se tipka kliknula */
+        buttonAnimation(event.key);
+      });
+
+      function makeSound(key) {
+        switch (key) {
+          case "w":
+            let tom1 = new Audio("sounds/tom-1.mp3");
+            tom1.play();
+            text.innerHTML = "";
+            break;
+          case "a":
+            let snare = new Audio("sounds/snare.mp3");
+            snare.play();
+            text.innerHTML = "";
+            break;
+          case "s":
+            let crash = new Audio("sounds/crash.mp3");
+            crash.play();
+            text.innerHTML = "";
+            break;
+          case "d":
+            let kick = new Audio("sounds/kick-bass.mp3");
+            kick.play();
+            text.innerHTML = "";
+            break;
+          default:
+            text.innerHTML = "Nema zvuka za tu tipku";
+            break;
+        }
+      }
+
+      function buttonAnimation(currentKey) {
+        let activeButton = document.querySelector("." + currentKey);
+        activeButton.classList.add("pressed");
+        setTimeout(function () {
+          activeButton.classList.remove("pressed");
+        }, 100);
+      }
+    </script>
+  </body>
+</html>
