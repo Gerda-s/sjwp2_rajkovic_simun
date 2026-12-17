@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test brzine reakcije</title>
+    <style>
+      body {
+        text-align: center;
+      }
+      #povrsina {
+        width: 300px;
+        height: 200px;
+        margin: 20px auto;
+        line-height: 200px;
+        background: gray;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Test brzine reakcije</h1>
+    <div id="povrsina"></div>
+    <p id="rezultat"></p>
+    <button id="pokreni">Započni test</button>
+    <button id="ponovi">Ponovi</button>
+
+    <script>
+      const povrsina = document.getElementById("povrsina");
+      const rezultat = document.getElementById("rezultat");
+      const btnPokreni = document.getElementById("pokreni");
+      let timer = null;
+      let cekam = false;
+      let zelena = false;
+      let pocetak = 0;
+      function pokreni() {
+        if (cekam) {
+          return;
+        }
+        cekam = true;
+        zelena = false;
+        btnPokreni.disabled = true;
+        rezultat.textContent = "";
+        povrsina.style.background = "red";
+        povrsina.textContent = "Čekaj...";
+        const vrijeme = Math.random() * 4000 + 2000;
+        timer = setTimeout(function () {
+          povrsina.style.background = "green";
+          povrsina.textContent = "KLIKNI!";
+          zelena = true;
+          pocetak = Date.now();
+        }, vrijeme);
+      }
+      povrsina.addEventListener("click", function () {
+        if (cekam && zelena === false) {
+          clearTimeout(timer);
+          povrsina.style.background = "gray";
+          povrsina.textContent = "Prerano ste kliknuli!";
+          cekam = false;
+        } else if (cekam && zelena) {
+          const reakcija = Date.now() - pocetak;
+          povrsina.style.background = "gray";
+          povrsina.textContent = "";
+          rezultat.textContent =
+            "Vaše vrijeme reakcije je: " + reakcija + " ms";
+          cekam = false;
+        }
+      });
+      document.getElementById("ponovi").addEventListener("click", function () {
+        clearTimeout(timer);
+        cekam = false;
+        btnPokreni.disabled = false;
+        pokreni();
+      });
+      btnPokreni.addEventListener("click", pokreni);
+    </script>
+  </body>
+</html>

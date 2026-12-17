@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Promjena izgleda</title>
+  </head>
+  <body>
+    <h1>Promjena izgleda</h1>
+    <p>Ovo je tekst</p>
+    <button class="b1">Crvena</button>
+    <button class="b2">Plava</button>
+    <button class="b3">Zelena</button>
+    <script>
+      let poruka = document.querySelector("p");
+      let gumb1 = document.querySelector(".b1");
+      let gumb2 = document.querySelector(".b2");
+      let gumb3 = document.querySelector(".b3");
+      gumb1.addEventListener("click", function () {
+        poruka.style.color = "red";
+      });
+      gumb2.addEventListener("click", function () {
+        poruka.style.color = "blue";
+      });
+      gumb3.addEventListener("click", function () {
+        poruka.style.color = "green";
+      });
+    </script>
+  </body>
+</html>

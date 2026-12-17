@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p>Marka:Opel, model:Astra, godina:2001, brzina:60 km/h</p>
+    <button class="b1">Ubrzaj</button>
+    <button class="b2">Uspori</button>
+    <script>
+      let gumb1 = document.querySelector(".b1");
+      let gumb2 = document.querySelector(".b2");
+      let poruka = document.querySelector("p");
+      const automobil = {
+        marka: "Opel",
+        model: "Astra",
+        godina: 2001,
+        brzina: 60,
+        prikaziPodatke() {
+          poruka.textContent =
+            "Marka:" +
+            this.marka +
+            ", model:" +
+            this.model +
+            ", godina:" +
+            this.godina +
+            ", brzina:" +
+            this.brzina +
+            " km/h";
+        },
+        ubrzaj() {
+          this.brzina += 10;
+        },
+        uspori() {
+          this.brzina -= 10;
+        },
+      };
+      gumb1.addEventListener("click", function () {
+        automobil.ubrzaj();
+        automobil.prikaziPodatke();
+      });
+      gumb2.addEventListener("click", function () {
+        automobil.uspori();
+        automobil.prikaziPodatke();
+      });
+    </script>
+  </body>
+</html>

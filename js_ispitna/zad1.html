@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dobrodosli</title>
+  </head>
+  <body>
+    <h1>Dobrodošli!</h1>
+    <input type="text" id="unos" />
+    <button>Prikaži poruku</button>
+    <p></p>
+    <script>
+      let poruka = document.querySelector("p");
+      let gumb = document.querySelector("button");
+      let text = document.querySelector("input");
+      gumb.addEventListener("click", function () {
+        if (text.value.length == 0) {
+          poruka.textContent = "Molimo unesite ime";
+        } else {
+          poruka.textContent =
+            "Pozdrav, " + text.value + "! Dobrodošao na stranicu.";
+        }
+      });
+    </script>
+  </body>
+</html>

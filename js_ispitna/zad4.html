@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Semafor</title>
+    <style>
+      body {
+        text-align: center;
+      }
+      .svjetlo {
+        width: 70px;
+        height: 70px;
+        background: gray;
+        border-radius: 50%;
+        margin: 10px auto;
+      }
+      button {
+        padding: 10px 20px;
+        margin: 5px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Semafor</h1>
+    <div id="crveno" class="svjetlo"></div>
+    <div id="zuto" class="svjetlo"></div>
+    <div id="zeleno" class="svjetlo"></div>
+    <button onclick="pokreni()">Pokreni</button>
+    <button onclick="zaustavi()">Zaustavi</button>
+    <script>
+      let timer;
+      let semafor = {
+        trenutnoSvjetlo: 0,
+        promijeniSvjetlo: function () {
+          this.trenutnoSvjetlo++;
+          if (this.trenutnoSvjetlo > 4) {
+            this.trenutnoSvjetlo = 1;
+          }
+          let crveno = document.getElementById("crveno");
+          let zuto = document.getElementById("zuto");
+          let zeleno = document.getElementById("zeleno");
+          crveno.style.background = "gray";
+          zuto.style.background = "gray";
+          zeleno.style.background = "gray";
+          if (this.trenutnoSvjetlo == 1) {
+            crveno.style.background = "red";
+          } else if (this.trenutnoSvjetlo == 2) {
+            crveno.style.background = "red";
+            zuto.style.background = "yellow";
+          } else if (this.trenutnoSvjetlo == 3) {
+            zeleno.style.background = "green";
+          } else if (this.trenutnoSvjetlo == 4) {
+            zuto.style.background = "yellow";
+          }
+        },
+      };
+      function izmjena() {
+        semafor.promijeniSvjetlo();
+        timer = setTimeout(izmjena, 2000);
+      }
+      function pokreni() {
+        clearTimeout(timer);
+        izmjena();
+      }
+      function zaustavi() {
+        clearTimeout(timer);
+      }
+    </script>
+  </body>
+</html>
